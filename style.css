@@ -128,3 +128,63 @@ kbd {
   .game-footer { flex-direction: column; }
   .hint { text-align: left; }
 }
+
+.pause-button {
+  position: absolute;
+  z-index: 3;
+  top: 14px;
+  right: 14px;
+  padding: 10px 16px;
+  border: 2px solid #ffe08a;
+  border-radius: 9px;
+  background: #173b70ee;
+  color: #fff;
+  font: 800 14px 'Nunito', sans-serif;
+  cursor: pointer;
+  box-shadow: 0 3px 0 #071a37;
+}
+.pause-button:hover { background: #24558e; }
+.pause-button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.pause-button:active { transform: translateY(2px); box-shadow: 0 1px 0 #071a37; }
+
+
+.retry-button {
+  position: absolute;
+  z-index: 4;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, 44px);
+  padding: 13px 22px;
+  border: 2px solid #ffe08a;
+  border-radius: 10px;
+  background: #173b70;
+  color: #fff;
+  font: 900 17px 'Nunito', sans-serif;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #071a37;
+}
+.retry-button:hover { background: #24558e; }
+.retry-button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.retry-button:active { transform: translate(-50%, 46px); box-shadow: 0 2px 0 #071a37; }
+.retry-button[hidden] { display: none; }
+
+
+.play-again-button {
+  position: absolute;
+  z-index: 5;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, 76px);
+  padding: 16px 30px;
+  border: 3px solid #ffe08a;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #2875b8, #173b70);
+  color: #fff;
+  font: 900 22px 'Nunito', sans-serif;
+  cursor: pointer;
+  box-shadow: 0 5px 0 #071a37, 0 0 18px #ffd76a66;
+}
+.play-again-button:hover { background: linear-gradient(180deg, #398bd1, #24558e); }
+.play-again-button:focus-visible { outline: 4px solid #fff; outline-offset: 4px; }
+.play-again-button:active { transform: translate(-50%, 80px); box-shadow: 0 1px 0 #071a37; }
+.play-again-button[hidden] { display: none; }

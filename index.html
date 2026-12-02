@@ -18,10 +18,14 @@
         <span><kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd> Moverse</span>
         <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Moverse</span>
         <span><kbd>Espacio</kbd> / <kbd>X</kbd> Atacar</span>
+        <span><kbd>E</kbd> Interactuar / abrir cofres (nivel 5)</span>
       </div>
     </header>
 
     <section class="game-frame" aria-label="Escenario del juego">
+      <button id="pause-button" class="pause-button" type="button" aria-pressed="false">Ⅱ Pausar</button>
+      <button id="retry-button" class="retry-button" type="button" hidden>↻ Reintentar nivel</button>
+      <button id="play-again-button" class="play-again-button" type="button" hidden>↻ Jugar de nuevo</button>
       <canvas id="game" width="1774" height="887" aria-label="Mapa jugable"></canvas>
       <div id="loading" class="loading">Cargando la isla...</div>
     </section>

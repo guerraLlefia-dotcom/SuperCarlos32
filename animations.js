@@ -2,6 +2,19 @@
   "use strict";
 
   const definitions = {
+    chest: {
+      src: "images/items/chest.png", columns: 5, rows: 1,
+      animations: {
+        closed: { row: 0, start: 0, frames: 1, frameDuration: 1, loop: true },
+        open: { row: 0, start: 1, frames: 4, frameDuration: 0.13, loop: false }
+      }
+    },
+    key: {
+      src: "images/items/Key.png", columns: 5, rows: 1,
+      animations: {
+        spin: { row: 0, start: 0, frames: 5, frameDuration: 0.13, loop: true }
+      }
+    },
     coin: {
       src: "images/items/coin.png", columns: 5, rows: 1,
       animations: {
@@ -36,6 +49,25 @@
         defeatedFront: { row: 1, start: 3, frames: 3, frameDuration: 0.20, loop: false },
         defeatedSide: { row: 2, start: 0, frames: 3, frameDuration: 0.20, loop: false },
         defeatedBack: { row: 2, start: 3, frames: 3, frameDuration: 0.20, loop: false }
+      }
+    },
+    dragon: {
+      src: "images/enemies/dragon.png", columns: 6, rows: 3,
+      animations: {
+        walkFront: { row: 0, start: 0, frames: 3, frameDuration: 0.18, loop: true },
+        walkSide: { row: 0, start: 3, frames: 3, frameDuration: 0.18, loop: true },
+        walkBack: { row: 1, start: 0, frames: 3, frameDuration: 0.18, loop: true },
+        // La pose frontal es un fotograma de preparación; el ataque lateral
+        // usa sus dos poses consecutivas para dar sensación de lanzamiento.
+        attackFront: { row: 1, start: 3, frames: 1, frameDuration: 0.42, loop: false },
+        attackSide: { row: 1, start: 4, frames: 2, frameDuration: 0.16, loop: false },
+        defeated: { row: 2, start: 0, frames: 6, frameDuration: 0.12, loop: false }
+      }
+    },
+    fireball: {
+      src: "images/items/fire_ball.png", columns: 5, rows: 1,
+      animations: {
+        fly: { row: 0, start: 0, frames: 5, frameDuration: 0.09, loop: true }
       }
     }
   };
@@ -78,6 +110,7 @@
     return frames;
   }
 
+
   function loadImage(name, definition) {
     return new Promise((resolve, reject) => {
       const image = new Image();
@@ -89,9 +122,10 @@
           reject(new Error("Spritesheet inválido: " + name));
           return;
         }
+        // Dragón y mono usan el mismo recorte automático por fotograma.
+        const frames = scanFrames(image, definition, frameWidth, frameHeight);
         loaded[name] = {
-          image, definition, frameWidth, frameHeight,
-          frames: scanFrames(image, definition, frameWidth, frameHeight)
+          image, definition, frameWidth, frameHeight, frames
         };
         resolve(loaded[name]);
       };
@@ -132,6 +166,9 @@
         const index = clip.row * this.asset.definition.columns + clip.start + i;
         bounds.push(this.asset.frames[index]);
       }
+      // Igual que con el mono: cada animación calcula su propia caja de
+      // referencia. Así caminar, atacar y caer derrotado no heredan las
+      // dimensiones de poses con siluetas muy diferentes.
       this.clipWidth = Math.max(...bounds.map(frame => frame.width));
       this.clipHeight = Math.max(...bounds.map(frame => frame.height));
     }
@@ -159,21 +196,21 @@
       const index = this.clip.row * this.asset.definition.columns + column;
       const frame = this.asset.frames[index];
 
-      // Escala uniforme y línea inferior común para evitar aplastamiento
-      // y saltos de posición entre fotogramas consecutivos.
-      const scale = Math.min(width / this.clipWidth, height / this.clipHeight);
-      const drawWidth = frame.width * scale;
-      const drawHeight = frame.height * scale;
-      const drawX = x + (width - this.clipWidth * scale) / 2 +
-        (this.clipWidth - frame.width) * scale / 2;
-      const drawY = y + height - drawHeight;
-
       context.save();
       context.imageSmoothingEnabled = false;
       if (options.flipX) {
         context.translate(x * 2 + width, 0);
         context.scale(-1, 1);
       }
+
+      // Igual que el mono: cada pose se recorta al contenido visible,
+      // se centra horizontalmente en la caja de la animación y apoya abajo.
+      const scale = Math.min(width / this.clipWidth, height / this.clipHeight);
+      const drawWidth = frame.width * scale;
+      const drawHeight = frame.height * scale;
+      const drawX = x + (width - this.clipWidth * scale) / 2 +
+        (this.clipWidth - frame.width) * scale / 2;
+      const drawY = y + height - drawHeight;
       context.drawImage(
         this.asset.image,
         frame.x, frame.y, frame.width, frame.height,
